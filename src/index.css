@@ -1,0 +1,97 @@
+/*
+  Estilos globais da aplicação.
+
+  A identidade visual segue a mesma linha da Landing Page TCC:
+  - verde escuro institucional;
+  - verde Bootstrap/success como cor de apoio;
+  - fundo claro;
+  - cards com sombra suave;
+  - bordas arredondadas.
+*/
+
+:root {
+  --pnp-green-dark: #14532d;
+  --pnp-green: #198754;
+  --pnp-green-darker: #081c15;
+  --pnp-green-soft: #d1e7dd;
+  --pnp-background: #f8f9fa;
+  --pnp-text: #212529;
+}
+
+/*
+  Correção geral de largura.
+  Ajuda a evitar espaço lateral indesejado causado por elementos
+  ultrapassando a largura da tela.
+*/
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--pnp-background);
+  color: var(--pnp-text);
+}
+
+.app-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+}
+
+/*
+  Cabeçalho inspirado no hero da landing page TCC.
+*/
+.app-header {
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(20, 83, 45, 0.94), rgba(25, 135, 84, 0.88)),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.25), transparent 30%);
+}
+
+.app-header-badge {
+  color: var(--pnp-green-dark);
+  background-color: #ffffff;
+}
+
+.text-accent {
+  color: #d1e7dd;
+}
+
+.app-footer {
+  color: #ffffff;
+  background-color: var(--pnp-green-dark);
+}
+
+/*
+  Estilo base para os cards.
+*/
+.card {
+  border: 1px solid var(--bs-border-color);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.section-title {
+  color: var(--pnp-green-dark);
+}
