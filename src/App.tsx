@@ -79,76 +79,91 @@ function App() {
   }
 
   return (
-    <main className="bg-light min-vh-100">
-      <section className="py-5 bg-primary text-white">
+    <div className="app-page">
+      <header className="app-header py-5">
         <div className="container">
-          <p className="text-uppercase fw-semibold mb-2">
-            Plataforma Nilo Peçanha
-          </p>
+          <span className="badge app-header-badge mb-3 px-3 py-2">
+            Protótipo experimental
+          </span>
 
           <h1 className="display-5 fw-bold mb-3">
             Catálogo Dinâmico de Indicadores PNP
           </h1>
 
-          <p className="lead mb-0">
-            Interface experimental para visualizar indicadores educacionais
-            relacionados ao TCC, aplicando React, TypeScript, Bootstrap,
-            renderização dinâmica e gerenciamento de estado.
+          <p className="lead text-accent mb-0">
+            Interface experimental para visualizar, adicionar e filtrar
+            indicadores relacionados ao projeto de TCC sobre ingestão,
+            tratamento, análise e disponibilização de dados da Plataforma Nilo
+            Peçanha.
           </p>
         </div>
-      </section>
+      </header>
 
-      <section className="py-5">
-        <div className="container">
-          <div className="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
-            <div>
-              <h2 className="h3 fw-bold mb-2">Indicadores disponíveis</h2>
+      <main className="app-content bg-light">
+        <section className="py-5">
+          <div className="container">
+            <div className="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+              <div>
+                <h2 className="section-title h3 fw-bold mb-2">
+                  Indicadores do catálogo
+                </h2>
 
-              <p className="text-muted mb-0">
-                Os cards abaixo são gerados automaticamente a partir de um array
-                de dados TypeScript e podem ser filtrados pelo nome em tempo
-                real.
-              </p>
+                <p className="text-muted mb-0">
+                  Os cards abaixo são gerados automaticamente a partir de um
+                  array de dados TypeScript, usando map(), key, useState,
+                  eventos e busca em tempo real.
+                </p>
+              </div>
+
+              <div className="d-flex flex-column align-items-lg-end gap-2">
+                <span className="badge text-bg-success fs-6">
+                  {indicadoresFiltrados.length} de {indicadores.length}{" "}
+                  indicadores
+                </span>
+
+                <button
+                  type="button"
+                  className="btn btn-success"
+                  // O onClick conecta o clique do usuário à função que altera o estado da lista.
+                  onClick={adicionarIndicador}
+                  disabled={!possuiIndicadorPendente}
+                >
+                  {possuiIndicadorPendente
+                    ? "Adicionar indicador simulado"
+                    : "Todos os indicadores foram adicionados"}
+                </button>
+              </div>
             </div>
 
-            <div className="d-flex flex-column align-items-lg-end gap-2">
-              <span className="badge text-bg-secondary fs-6">
-                {indicadoresFiltrados.length} de {indicadores.length}{" "}
-                indicadores
-              </span>
+            <SearchBar searchTerm={searchTerm} onSearchChange={setSearchTerm} />
 
-              <button
-                type="button"
-                className="btn btn-primary"
-                // O onClick conecta o clique do usuário à função que altera o estado da lista.
-                onClick={adicionarIndicador}
-                disabled={!possuiIndicadorPendente}
-              >
-                {possuiIndicadorPendente
-                  ? "Adicionar indicador simulado"
-                  : "Todos os indicadores foram adicionados"}
-              </button>
-            </div>
+            {indicadoresFiltrados.length === 0 ? (
+              <EmptyState searchTerm={searchTerm} />
+            ) : (
+              <div className="row g-4">
+                {indicadoresFiltrados.map((indicador) => (
+                  // O map() transforma cada objeto filtrado em um componente visual.
+                  // A prop key usa o id único do indicador para ajudar o React a controlar a lista.
+                  <div
+                    className="col-12 col-md-6 col-xl-3"
+                    key={indicador.id}
+                  >
+                    <IndicadorCard indicador={indicador} />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
+        </section>
+      </main>
 
-          <SearchBar searchTerm={searchTerm} onSearchChange={setSearchTerm} />
-
-          {indicadoresFiltrados.length === 0 ? (
-            <EmptyState searchTerm={searchTerm} />
-          ) : (
-            <div className="row g-4">
-              {indicadoresFiltrados.map((indicador) => (
-                // O map() transforma cada objeto filtrado em um componente visual.
-                // A prop key usa o id único do indicador para ajudar o React a controlar a lista.
-                <div className="col-12 col-md-6 col-xl-3" key={indicador.id}>
-                  <IndicadorCard indicador={indicador} />
-                </div>
-              ))}
-            </div>
-          )}
+      <footer className="app-footer py-4">
+        <div className="container text-center small">
+          Tarefa 3 - Front-End | Catálogo Dinâmico com Busca e Gerenciamento de
+          Estado
         </div>
-      </section>
-    </main>
+      </footer>
+    </div>
   );
 }
 
