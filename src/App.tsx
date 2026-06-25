@@ -8,7 +8,8 @@ import type { IndicadorPNP } from "./types/indicador";
 function App() {
   // Estado responsável por armazenar a lista de indicadores exibidos no catálogo.
   // O useState permite que a interface seja atualizada automaticamente quando a lista mudar.
-  const [indicadores] = useState<IndicadorPNP[]>(indicadoresIniciais);
+  const [indicadores, setIndicadores] =
+    useState<IndicadorPNP[]>(indicadoresIniciais);
 
   // Estado responsável por armazenar o texto digitado pelo usuário na busca.
   // Cada alteração nesse estado provoca uma nova renderização da interface.
@@ -24,6 +25,23 @@ function App() {
   const indicadoresFiltrados = indicadores.filter((indicador) =>
     indicador.nome.toLowerCase().includes(normalizedSearchTerm)
   );
+
+  // Função executada pelo evento onClick do botão.
+  // Ela cria um novo indicador simulado e atualiza o estado usando uma nova versão do array,
+  // preservando a ideia de imutabilidade trabalhada no React.
+  function adicionarIndicador() {
+    const novoIndicador: IndicadorPNP = {
+      id: Date.now(),
+      nome: "Taxa de Permanência",
+      eixo: "Gestão Educacional",
+      categoria: "Indicador de Permanência",
+      descricao:
+        "Indicador simulado para analisar a permanência dos estudantes ao longo do percurso acadêmico.",
+      fonte: "Plataforma Nilo Peçanha",
+    };
+
+    setIndicadores((listaAtual) => [...listaAtual, novoIndicador]);
+  }
 
   return (
     <main className="bg-light min-vh-100">
@@ -50,24 +68,32 @@ function App() {
           <div className="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
             <div>
               <h2 className="h3 fw-bold mb-2">Indicadores disponíveis</h2>
+
               <p className="text-muted mb-0">
                 Os cards abaixo são gerados automaticamente a partir de um array
-                de dados TypeScript e podem ser filtrados pelo nome em tempo real.
+                de dados TypeScript e podem ser filtrados pelo nome em tempo
+                real.
               </p>
             </div>
 
-            <div className="text-lg-end">
+            <div className="d-flex flex-column align-items-lg-end gap-2">
               <span className="badge text-bg-secondary fs-6">
                 {indicadoresFiltrados.length} de {indicadores.length}{" "}
                 indicadores
               </span>
+
+              <button
+                type="button"
+                className="btn btn-primary"
+                // O onClick conecta o clique do usuário à função que altera o estado da lista.
+                onClick={adicionarIndicador}
+              >
+                Adicionar indicador simulado
+              </button>
             </div>
           </div>
 
-          <SearchBar
-            searchTerm={searchTerm}
-            onSearchChange={setSearchTerm}
-          />
+          <SearchBar searchTerm={searchTerm} onSearchChange={setSearchTerm} />
 
           {indicadoresFiltrados.length === 0 ? (
             <EmptyState searchTerm={searchTerm} />
