@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/tarefa-2-frontend-painel-pnp/',
+  base: '/tarefa-3-frontend-catalogo-pnp/',
 })
