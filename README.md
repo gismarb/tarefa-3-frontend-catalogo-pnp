@@ -346,15 +346,13 @@ Este projeto está licenciado sob os termos da licença MIT.
 
 ## 16. Página Publicada
 
-O projeto poderá ser publicado utilizando GitHub Pages.
+O projeto também foi publicado utilizando GitHub Pages.
 
-Após a configuração da publicação, a página ficará disponível em:
+Acesse em:
 
-```text
 https://gismarb.github.io/tarefa-3-frontend-catalogo-pnp/
-```
 
-Essa publicação permitirá visualizar o protótipo diretamente pelo navegador, sem necessidade de executar o projeto localmente.
+Essa publicação permite visualizar o protótipo diretamente pelo navegador, sem necessidade de executar o projeto localmente.
 
 ---
 
