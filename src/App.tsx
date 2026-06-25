@@ -5,6 +5,36 @@ import { SearchBar } from "./components/SearchBar";
 import { indicadoresIniciais } from "./data/indicadoresPNP";
 import type { IndicadorPNP } from "./types/indicador";
 
+const indicadoresSimulados: IndicadorPNP[] = [
+  {
+    id: 5,
+    nome: "Taxa de Permanência",
+    eixo: "Gestão Educacional",
+    categoria: "Indicador de Permanência",
+    descricao:
+      "Indicador simulado para analisar a permanência dos estudantes ao longo do percurso acadêmico.",
+    fonte: "Plataforma Nilo Peçanha",
+  },
+  {
+    id: 6,
+    nome: "Taxa de Evasão",
+    eixo: "Gestão Educacional",
+    categoria: "Indicador de Permanência",
+    descricao:
+      "Indicador simulado para apoiar a análise de estudantes que interromperam o vínculo com o curso.",
+    fonte: "Plataforma Nilo Peçanha",
+  },
+  {
+    id: 7,
+    nome: "Relação Candidato por Vaga",
+    eixo: "Acesso",
+    categoria: "Indicador de Demanda",
+    descricao:
+      "Indicador simulado para comparar a quantidade de candidatos inscritos com o número de vagas ofertadas.",
+    fonte: "Plataforma Nilo Peçanha",
+  },
+];
+
 function App() {
   // Estado responsável por armazenar a lista de indicadores exibidos no catálogo.
   // O useState permite que a interface seja atualizada automaticamente quando a lista mudar.
@@ -26,21 +56,26 @@ function App() {
     indicador.nome.toLowerCase().includes(normalizedSearchTerm)
   );
 
-  // Função executada pelo evento onClick do botão.
-  // Ela cria um novo indicador simulado e atualiza o estado usando uma nova versão do array,
-  // preservando a ideia de imutabilidade trabalhada no React.
-  function adicionarIndicador() {
-    const novoIndicador: IndicadorPNP = {
-      id: Date.now(),
-      nome: "Taxa de Permanência",
-      eixo: "Gestão Educacional",
-      categoria: "Indicador de Permanência",
-      descricao:
-        "Indicador simulado para analisar a permanência dos estudantes ao longo do percurso acadêmico.",
-      fonte: "Plataforma Nilo Peçanha",
-    };
+  // Verifica quais indicadores simulados ainda não foram adicionados ao estado.
+  // Isso evita repetição de cards quando o usuário clica várias vezes no botão.
+  const indicadoresPendentes = indicadoresSimulados.filter(
+    (indicadorSimulado) =>
+      !indicadores.some((indicador) => indicador.id === indicadorSimulado.id)
+  );
 
-    setIndicadores((listaAtual) => [...listaAtual, novoIndicador]);
+  const possuiIndicadorPendente = indicadoresPendentes.length > 0;
+
+  // Função executada pelo evento onClick do botão.
+  // Ela adiciona o próximo indicador simulado disponível e atualiza o estado
+  // criando uma nova versão do array, preservando a imutabilidade no React.
+  function adicionarIndicador() {
+    const proximoIndicador = indicadoresPendentes[0];
+
+    if (!proximoIndicador) {
+      return;
+    }
+
+    setIndicadores((listaAtual) => [...listaAtual, proximoIndicador]);
   }
 
   return (
@@ -87,8 +122,11 @@ function App() {
                 className="btn btn-primary"
                 // O onClick conecta o clique do usuário à função que altera o estado da lista.
                 onClick={adicionarIndicador}
+                disabled={!possuiIndicadorPendente}
               >
-                Adicionar indicador simulado
+                {possuiIndicadorPendente
+                  ? "Adicionar indicador simulado"
+                  : "Todos os indicadores foram adicionados"}
               </button>
             </div>
           </div>
